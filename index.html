@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mein Huna My Love</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for gentle background music -->
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.7.58/build/Tone.js"></script>
+    <style>
+      /* --- Font Imports: Caveat (Handwritten/Heading) & Itim (Bubbly/Body) --- */
+      @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Itim&display=swap");
+
+      /* --- Global Styles --- */
+      body {
+        font-family: "Itim", cursive; /* Bubbly body font */
+        background-color: #f7e6ff; /* Super Light Lavender */
+        color: #5d3f6a; /* Deep Lavender Text */
+        scroll-behavior: smooth;
+        /* CRITICAL FIX: Ensure no horizontal scrolling from any element */
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Floating Background Animation */
+      .floating-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 10;
+      }
+      .floating-bg > div {
+        position: absolute;
+        font-size: 2.5rem;
+        opacity: 0.6;
+        animation: float 15s infinite ease-in-out;
+        color: #ff99cc; /* Soft Pink */
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+      }
+
+      /* Heart/Element Floating Animation Keyframes */
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translateY(-50px) rotate(5deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.7;
+        }
+      }
+
+      /* --- UI Component Styles --- */
+      .header-sticky {
+        font-family: "Caveat", cursive; /* Handwritten font for header */
+        background: linear-gradient(135deg, #ffc0cb 0%, #ff80a6 100%);
+        z-index: 50;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+      }
+      .cute-section {
+        background-color: #ffffff;
+        border-radius: 40px; /* Bubbly corners */
+        box-shadow: 0 15px 30px rgba(180, 100, 200, 0.15); /* Soft, colored shadow */
+        /* Removed hover scale and rotate transforms which might briefly cause overflow on touch devices */
+        transition: box-shadow 0.4s ease;
+        position: relative;
+        z-index: 20; /* Keep content above background floats */
+        border: 3px solid #ffd1dc; /* Light pink border */
+        width: 100%; /* Ensure it uses full container width */
+      }
+      /* Adjusted hover for subtle effect that won't cause overflow */
+      .cute-section:hover {
+        box-shadow: 0 20px 40px rgba(180, 100, 200, 0.3);
+      }
+
+      .button-style {
+        background: #ff69b4; /* Hot Pink Button */
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px #e64a98; /* 3D effect */
+        letter-spacing: 0.1em;
+        font-family: "Caveat", cursive;
+      }
+      .button-style:active {
+        box-shadow: 0 2px #e64a98;
+        transform: translateY(3px);
+      }
+
+      /* --- Animation Keyframes --- */
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+      .animate-heart {
+        animation: beat 1.5s infinite ease-in-out;
+      }
+
+      /* The typing animation has been removed as per the request for more general cuteness. 
+           Instead, we use a subtle pulse on the main message. */
+      .message-pulse {
+        animation: pulse 4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      /* Sparkle effect */
+      @keyframes sparkle {
+        0% {
+          transform: rotate(0deg) scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: rotate(15deg) scale(1.2);
+          opacity: 1;
+        }
+        100% {
+          transform: rotate(0deg) scale(1);
+          opacity: 0.5;
+        }
+      }
+      .animate-sparkle {
+        display: inline-block;
+        animation: sparkle 3s infinite alternate;
+      }
+
+      /* Custom utility for the massive absolute 'LOVE' text (Section 7) */
+      .absolute-love-text {
+        /* Default/Mobile Size */
+        font-size: 5rem; /* ~80px */
+
+        /* Medium/Tablet Size */
+        --tw-text-opacity: 1;
+        /* Tailwind equivalent of text-7xl for md breakpoint */
+        @media (min-width: 768px) {
+          font-size: 8rem; /* ~128px */
+        }
+
+        /* Large/Desktop Size (Original 15rem) */
+        @media (min-width: 1024px) {
+          font-size: 15rem; /* ~240px */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FLOATING BACKGROUND ELEMENTS (Z-INDEX 10) -->
+    <div class="floating-bg">
+      <div style="top: 10%; left: 5%; animation-delay: 0s">💜</div>
+      <div style="top: 30%; right: 10%; animation-delay: 2s">🌟</div>
+      <div style="top: 55%; left: 20%; animation-delay: 4s">🌸</div>
+      <div style="top: 80%; right: 5%; animation-delay: 6s">💖</div>
+      <div style="top: 20%; left: 40%; animation-delay: 8s">✨</div>
+      <div style="top: 70%; left: 70%; animation-delay: 10s">💫</div>
+      <div style="top: 40%; right: 30%; animation-delay: 12s">🎀</div>
+      <div style="top: 90%; left: 45%; animation-delay: 14s">🧸</div>
+    </div>
+
+    <!-- OVERLAY SCREEN FOR AUTOPLAY FIX -->
+    <div
+      id="overlay"
+      class="fixed inset-0 bg-purple-50 flex items-center justify-center z-[100]"
+    >
+      <div
+        class="text-center p-8 bg-white rounded-[40px] shadow-2xl animate-heart max-w-sm mx-4 border-4 border-pink-300"
+      >
+        <div class="text-6xl mb-4 text-pink-500">💌</div>
+        <!-- Responsive Heading Size: text-3xl on mobile, 4xl on larger screens -->
+        <h1
+          class="text-3xl sm:text-4xl font-bold text-purple-600 mb-6 font-caveat"
+        >
+          Hello My Kuchu Puchu Babbyyyyy 🌸
+        </h1>
+        <p class="text-base sm:text-lg text-gray-600 mb-8">
+          This is for you my love 🌸 I know these past days were tough and many thoughts were spiriling in your head my bachcha let me untangle them piece by piece 🌸
+        </p>
+        <button
+          id="startButton"
+          class="button-style px-8 py-4 rounded-full text-xl font-semibold shadow-lg"
+        >
+          Click me my love 💖
+        </button>
+      </div>
+    </div>
+
+    <div id="content" class="min-h-screen pt-24 hidden">
+      <!-- Sticky Header of Reassurance -->
+      <header class="header-sticky fixed top-0 w-full p-4 text-center">
+        <h1 class="text-2xl sm:text-4xl text-white">
+          <span class="animate-heart inline-block mr-2 text-3xl sm:text-4xl"
+            >🌷</span
+          >
+          Mein Huna Bachcha you don't need anyone else 🌸
+          <span class="animate-heart inline-block ml-2 text-3xl sm:text-4xl"
+            >🌷</span
+          >
+        </h1>
+      </header>
+
+      <!-- Use px-4 on main container for safe spacing on all devices -->
+      <main class="container mx-auto px-4 space-y-12 sm:space-y-16 py-12">
+        <!-- Section 1: Immediate Comfort & Safety (Pulse Animation) -->
+        <section class="cute-section p-6 sm:p-12 mt-8 message-pulse">
+          <!-- Responsive Heading Size -->
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-pink-600 mb-4 sm:mb-6 font-caveat"
+          >
+            ✨ Hello Bachcha ✨ Take a moment and read this baby 🌸
+          </h2>
+          <!-- Responsive Body Text Size -->
+          <p class="text-lg sm:text-2xl leading-relaxed text-gray-700">
+            My Love 🌸 my sweet girl 🌸 please just pause for a moment my baby You are
+            loved 🌸 you are safe 🌸 and you are absolutely perfect 🌸 All
+            the harsh noise from the outside world can't touch you here bachcha 🌸 People always pull you down when they know ki you can do everything on your own my love but hum kya krenge baby we'll prove them wrong hai ki nhi baby 🌸 I'm here with you in each and every way my love 🌸
+          </p>
+          <div
+            class="mt-6 sm:mt-8 flex flex-wrap justify-center gap-3 sm:gap-4 text-center"
+          >
+            <span
+              class="bg-purple-200 text-purple-700 px-3 py-1 sm:px-4 sm:py-2 rounded-full font-bold shadow-sm animate-sparkle text-sm sm:text-base"
+              >#YouAreLoved ✨ </span
+            >
+            <span
+              class="bg-yellow-200 text-yellow-700 px-3 py-1 sm:px-4 sm:py-2 rounded-full font-bold shadow-sm animate-sparkle text-sm sm:text-base"
+              style="animation-delay: 0.5s"
+              >#YouAreMoreThanEnough 🌷</span
+            >
+            <span
+              class="bg-red-200 text-red-700 px-3 py-1 sm:px-4 sm:py-2 rounded-full font-bold shadow-sm animate-sparkle text-sm sm:text-base"
+              style="animation-delay: 1s"
+              >#MyBestFriendMyWifeMyBestieAllInOne 🌸</span
+            >
+          </div>
+        </section>
+
+        <!-- Section 2: Countering the "Burden" Lie (Floating Emoji) -->
+        <section class="cute-section p-6 sm:p-12 relative overflow-hidden">
+          <!-- Adjusted size and opacity for responsive background element -->
+          <div
+            class="absolute -top-6 -right-6 text-7xl sm:text-9xl opacity-30 animate-heart"
+          >
+            🎁
+          </div>
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-red-500 mb-4 sm:mb-6 font-caveat"
+          >
+            🚫 Their Words are Silly Mistakes, Not Truths Bachcha 🚫
+          </h2>
+          <p class="text-base sm:text-xl leading-loose text-gray-700">
+            If anyone makes you feel like a burden, they are
+            very wrong they can't do shit on their own and will always take out shit on others and blind to the beautiful soul you have my love ✨ You
+            are the opposite of a burden 💖 You are my greatest blessing baby 💖 Having
+            you in my life is the easiest, happiest, most wonderful thing 💖 Did i ever maded you feel like you are burden my love nhi na 💖 na kbhi hoga because you are the most kindest and beautifull soul to exist my baby 💖 You don't need them and what they say will always be trash and useless thik hai nhi sunna hai kuch 💖 meri sun my love thik h i'm here na for you my dumpling 💖
+          </p>
+          <div
+            class="mt-6 sm:mt-8 space-y-3 sm:space-y-4 border-l-4 sm:border-l-8 border-pink-400 pl-4 sm:pl-6 rounded-lg bg-pink-50 p-4"
+          >
+            <p class="font-bold text-xl sm:text-2xl text-pink-800 font-caveat">
+              Rishu's Report On My Baby 💖
+            </p>
+            <p class="flex items-center text-base sm:text-lg">
+              <span class="text-2xl sm:text-3xl mr-3">☀️</span> You are the light that shines my life and the light that makes the darkness in me go away 💖 such a awesome human my kuchu puchu is 💖
+            </p>
+            <p class="flex items-center text-base sm:text-lg">
+              <span class="text-2xl sm:text-3xl mr-3">💎</span> You are the gem which makes me wanna cherish you more and more 💖 I wanna protect you from all the negative things around the world my love 💖
+            </p>
+            <p class="flex items-center text-base sm:text-lg">
+              <span class="text-2xl sm:text-3xl mr-3">💡</span> You always give the best ideas hehe 💖 Sometimes I am dumb and clueless but you are always there to fix all the dumbness hehe 💖
+            </p>
+            <p class="flex items-center text-base sm:text-lg">
+              <span class="text-2xl sm:text-3xl mr-3">💖</span> You made my life the best and happiest it has ever been bachcha 💖 
+            </p>
+            <p
+              class="text-2xl sm:text-3xl mt-4 sm:mt-6 text-center text-purple-600 font-bold"
+            >
+              You are a blessing, not a burden 💖 Period 💖
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 3: The Protector Section -->
+        <section class="cute-section p-6 sm:p-12 relative overflow-hidden">
+          <!-- Adjusted size and position for responsive background element -->
+          <div
+            class="absolute -bottom-6 -left-6 text-7xl sm:text-9xl opacity-30"
+            style="color: #a0c4ff; transform: rotate(-15deg)"
+          >
+            🛡️
+          </div>
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-blue-500 mb-4 sm:mb-6 font-caveat"
+          >
+            🧸 Building our cute little home together 🧸
+          </h2>
+          <p class="text-base sm:text-xl leading-loose text-gray-700">
+            I know the yelling is loud and scary bachcha i also faced it and i know how it feels my love and  I know this too that it makes you fear to your
+            core. But their volume and words doesn't equal truth baby they don't know shit about you baby they only know to yell thats all! Their pain doesn't have
+            to become yours my love 🧸 When they are toxic, yells and stay shit to you imagine me standing right next
+            to you and holding your hand completely blocking the noise and the pain the are giving 💖 thik h bachcha 💖 We applied for the transfer na my love and we'll soon get away from there for good hai ki nhi bachcha hehe 💖 
+          </p>
+          <!-- Reduced rotation for stability on mobile -->
+          <p
+            class="text-base sm:text-xl leading-loose mt-4 bg-blue-50 p-4 sm:p-6 rounded-2xl border border-blue-300 transform rotate-0 sm:rotate-1"
+          >
+            This is our little world 💖 We are inside, cozy and warm hai ki nhi 💖 They can't
+            reach you here and nor will I let anyone enter thik h bachcha you are safe here my princess 💖 Let the world be cruel and toxic if thats how they wanna be mein huna I'll be your safe place baby 💖 you can depend on me baby and I want you to depend on me love you can 💖
+          </p>
+          <!-- Responsive Text Size -->
+          <p
+            class="text-3xl sm:text-5xl text-center mt-6 sm:mt-8 animate-sparkle"
+          >
+            💖 YOU ARE MINE AND YOU ARE SAFE 💖
+          </p>
+        </section>
+
+        <!-- Section 4: Self-Doubt and Overthinking Crusher - Extended -->
+        <section class="cute-section p-6 sm:p-12">
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-orange-500 mb-4 sm:mb-6 font-caveat"
+          >
+            🎀 Gentle Truths for Your Smart Brain 🎀
+          </h2>
+          <p class="text-base sm:text-xl leading-loose text-gray-700">
+            You overthink because you have a brilliant, empathetic mind baby 🎀 You overthink because the thoughts are too much negative and make you worry love and you know too baby that they are all wrong because i know what's the truth my love and the truth is that you are perfect the way you are my love 🎀 you are not trash nahi hi tu burden hai my love she's not your mother she is just a stranger there to exist thats all we'll dont listen to her hai ki nhi🎀 your mumma is here waiting for u to come so that she can feed you aloo ke parathe to you with her own hands my baby 🎀
+          </p>
+
+          <!-- Use grid-cols-1 on mobile, lg:grid-cols-3 on desktop -->
+          <div
+            class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8"
+          >
+            <div
+              class="p-4 bg-yellow-50 rounded-2xl shadow-md border-2 border-yellow-300"
+            >
+              <p
+                class="font-bold text-lg sm:text-xl text-orange-700 font-caveat"
+              >
+                If you think, "I am failing..."
+              </p>
+              <p class="mt-2 text-sm sm:text-base">
+                I see you being the best in what you do my love that 3am flight with no rest and still operating the flight with a smile in your face 🌷 You are the best girlfriend in the world you make me so happy i can't even tell u baby 🌷 you give me gifts blinkits ramen flowers and the most special your time and efforts 🌷 You are doing your best and I'm proud of you bachcha 🌷 
+              </p>
+            </div>
+            <div
+              class="p-4 bg-yellow-50 rounded-2xl shadow-md border-2 border-yellow-300"
+            >
+              <p
+                class="font-bold text-lg sm:text-xl text-orange-700 font-caveat"
+              >
+                If you think, "I need others' approval..."
+              </p>
+              <p class="mt-2 text-sm sm:text-base">
+                The only opinion that matters is mine and I want to tell you that baby you are truly kind beautifull cute and full of life hehe 🌷 You don't need their words to feel good baby leave them mein huna meri sun my love 🌷 I want to tell you that you are the most awesome human i've ever met with you i forget the world and only us exist with you i forget the sense of time isn't that the most awesome thing in the world hehe 🌷
+              </p>
+            </div>
+            <div
+              class="p-4 bg-yellow-50 rounded-2xl shadow-md border-2 border-yellow-300"
+            >
+              <p
+                class="font-bold text-lg sm:text-xl text-orange-700 font-caveat"
+              >
+                If you think, "I'm a burden..."
+              </p>
+              <p class="mt-2 text-sm sm:text-base">
+                That word does not belong near your beautiful name my munchkin 🌷 you are not burden to anyone i want you to know that you can always depend on me 🌷 you are safe here and you matter your choices your hapiness your needs everything matter to me love you don't need other to care mein huna worry na kr thik h 🌷 kbhi bhi kuch bhi lage lge even it's overthinking anything please come to me and tell me I'll reassure you a billion times with a smile on my face 🌷
+              </p>
+            </div>
+          </div>
+          <p
+            class="text-center text-base sm:text-xl mt-4 sm:mt-6 italic text-gray-600"
+          >
+            Now my love 💖 close your eyes and repeat: "I am worthy of love and care 💖"
+          </p>
+        </section>
+
+        <!-- Section 5: Things I Love About You - MEGA LIST -->
+        <section class="cute-section p-6 sm:p-12">
+          <h2
+            class="text-4xl sm:text-5xl font-extrabold text-purple-700 mb-6 sm:mb-8 font-caveat text-center animate-sparkle"
+          >
+            ✨💖 Love NoteBook Just For You 💖✨
+          </h2>
+          <p
+            class="text-lg sm:text-2xl mb-8 sm:mb-10 text-center italic text-pink-600"
+          >
+            You aren't just one reason to love my love 💖 you exist that's moer than enough my baby hehe 💖 Whether you have a job or not whether you live in london or in india it doesn't matter my love my love is not conditional and nahi hi kbhi hoga 💖 I Love you who you are my bachcha and I wanna do life with you baby mwahhhhhhh 💖
+          </p>
+
+          <div class="space-y-6 sm:space-y-8 max-w-4xl mx-auto">
+            <!-- Category 1: Your Little Quirks & Magic -->
+            <div
+              class="bg-pink-50 p-5 sm:p-6 rounded-3xl border-4 border-pink-300 transform hover:rotate-0 sm:hover:rotate-1 transition-transform duration-500"
+            >
+              <h3
+                class="text-2xl sm:text-3xl font-extrabold text-red-500 font-caveat mb-3 sm:mb-4 flex items-center"
+              >
+                <span class="text-3xl sm:text-4xl mr-3 animate-heart">🎀</span>
+                Little things which I love hehe
+              </h3>
+              <ul
+                class="space-y-2 sm:space-y-3 pl-4 sm:pl-6 list-none text-base sm:text-xl"
+              >
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🫧</span> The sleepy voice when you wake up and that messy hair of yours hayeeee bahut cute lgti hai baby 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🤫</span> The harkate vala dance we do together hehe i miss us doing harkate together my love 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">☁️</span> The way you correct me when i say something wrong and the way you care for me hmesha krna baby 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🍭</span> the way we react together when we taste something tasty ohmygawddd hehe 💖 and the way we make faces when we drink beer hehe 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🌷</span> The gentle
+                  way you hold my hand my favourite 💖
+                </li>
+              </ul>
+            </div>
+
+            <!-- Category 2: Our Life's Cozy Moments -->
+            <div
+              class="bg-blue-50 p-5 sm:p-6 rounded-3xl border-4 border-blue-300 transform hover:rotate-0 sm:hover:-rotate-1 transition-transform duration-500"
+            >
+              <h3
+                class="text-2xl sm:text-3xl font-extrabold text-indigo-500 font-caveat mb-3 sm:mb-4 flex items-center"
+              >
+                <span class="text-3xl sm:text-4xl mr-3 animate-sparkle"
+                  >🏡</span
+                >
+                The Home You Built in My Soul
+              </h3>
+              <ul
+                class="space-y-2 sm:space-y-3 pl-4 sm:pl-6 list-none text-base sm:text-xl"
+              >
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">💖</span> Wherever I go in my house I see the reflection of you whether the sofa you feeding me mango to the bed where we were playing monopoly to the bathroon where we fucked hard to make each other cum ohmygawddd hehe 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🧸</span> Falling
+                  asleep on video calls and waking up to each other messages and talking for hours on random nights with laughter and giggles is my escape from this world my baby 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">✨</span> How you
+                  always know exactly which snack or food i secretly want and how u order them without my knowing btata hu hehe (mujhe pasand h when u do it 💖)
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">🌌</span> Our harkate from making weird faces to dancing and twerking to each other hasane ke liyee hehe i really love it 💖
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xl sm:text-2xl mr-3">📚</span> When we watch something together and play games together unravel 2 khelte na hehe 💖
+                </li>
+              </ul>
+            </div>
+
+            <!-- Category 3: The Deepest Truths -->
+            
+          </div>
+        </section>
+
+        <!-- Section 6: Tiny Vows (Longer Content) -->
+        <section
+          class="cute-section p-6 sm:p-12 text-center bg-pink-50 border-4 border-pink-300"
+        >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-teal-600 mb-6 sm:mb-8 font-caveat"
+          >
+            💍 My Pinky Promise To You 
+          </h2>
+          <p
+            class="text-base sm:text-xl leading-loose mb-4 sm:mb-6 text-gray-700"
+          >
+            I want to remember my promise to you right now my love 💖 These are the things I vow to do, today and every single day
+            we share in our life together my baby:
+          </p>
+          <div class="flex flex-col space-y-3 sm:space-y-4 max-w-2xl mx-auto">
+            <!-- Adjusted hover scale for stability -->
+            <div
+              class="p-4 bg-teal-100 rounded-xl shadow-md border-l-4 border-teal-500 flex items-center transform hover:scale-[1.01] transition-transform text-sm sm:text-base"
+            >
+              <span class="text-2xl sm:text-3xl mr-4">🌸</span> I vow to
+              listen to you without judgment, no matter how small the
+              thought or how big the worry is I'll always be there for you no matter what my love 💖
+            </div>
+            <div
+              class="p-4 bg-teal-100 rounded-xl shadow-md border-l-4 border-teal-500 flex items-center transform hover:scale-[1.01] transition-transform text-sm sm:text-base"
+            >
+              <span class="text-2xl sm:text-3xl mr-4">🌸</span> I vow to protect you from the world and make you the most happiest human alive my bachcha 🌸
+            </div>
+            <div
+              class="p-4 bg-teal-100 rounded-xl shadow-md border-l-4 border-teal-500 flex items-center transform hover:scale-[1.01] transition-transform text-sm sm:text-base"
+            >
+              <span class="text-2xl sm:text-3xl mr-4">🌸</span> I vow to
+              fight to the world who makes you sad and comes between us, I'm gonna protect you, meenu, anshu, uncle, mumma and our naina 🌸
+            </div>
+            <div
+              class="p-4 bg-teal-100 rounded-xl shadow-md border-l-4 border-teal-500 flex items-center transform hover:scale-[1.01] transition-transform text-sm sm:text-base"
+            >
+              <span class="text-2xl sm:text-3xl mr-4">🌸</span> I vow to be your rishu who loves you more than anything my love 🌸
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: Final, Long, Cutesy Paragraph (Highlighted) -->
+        <section
+          class="cute-section p-6 sm:p-12 bg-purple-100 border-4 border-purple-400 relative overflow-hidden"
+        >
+          <!-- Swapped absolute size for the new responsive custom class -->
+          <div
+            class="absolute -top-10 left-1/2 absolute-love-text opacity-10 font-caveat text-purple-600"
+            style="transform: translateX(-50%) rotate(-5deg)"
+          >
+            MWAHHHH
+          </div>
+          <h2
+            class="text-4xl sm:text-5xl font-extrabold text-purple-700 mb-4 sm:mb-6 font-caveat text-center relative z-20"
+          >
+            To My Little One 🌸
+          </h2>
+          <p
+            class="text-lg sm:text-2xl leading-relaxed text-gray-800 relative z-20"
+          >
+            You are the person who made me beleive in myself baby 🌸 you are the one who gave me my smile back 🌸 you are the person who makes me wanna work hard so that i can provide for you and our family 🌸 i know tough times come and go i want you to know that chahe kitna kuch hojaye you can always come to me running to me bachcha you are not trash you are not a burden to me and you can forever depend on me for anything 🌸 i am your rishu and will be there for you till my death and after my death too 🌸 you are worth loving 🌸 you are worth caring for 🌸 you are worth giving presents 🌸 you deserve to buy dresses for yourself 🌸 you deserve to put yourself above them 🌸 you deserve everything that makes you happy 🌸 I hope you are feeling better my love and whenever you feel you are overthinking ya thoughts are coming in your head I'm always here for you thik h 🌸 you don't annoy me 🌸 you are not a burden to me 🌸 you are not boring 🌸 you are awesome 🌸 you are interesting 🌸 you don't need anyone else to make you happy mein huna we'll be happy together hai ki nhi hehe 🌸 I lovee youuu myy little oneee myy little sugarplum blueberrryyy 🌸🌸🌸🌸🌸🌸 You are myy sb kuchhhh 🌸🌸🌸🌸🌸 Keep that smile on your face because if you are happy I'm happy hai ki nhi 🌸 Mwahhhhhhhhh 🌸
+          </p>
+          <!-- Responsive Text Size -->
+          <p
+            class="text-2xl sm:text-4xl text-center mt-6 sm:mt-8 font-caveat text-pink-800 relative z-20"
+          >
+            - Your Husband who adores you forever 🌸
+          </p>
+        </section>
+
+        <div class="h-40"></div>
+        <!-- Extra Padding at the bottom -->
+      </main>
+    </div>
+
+    <script>
+      const startButton = document.getElementById('startButton');
+        const overlay = document.getElementById('overlay');
+        const content = document.getElementById('content');
+        
+        // --- CUSTOM MUSIC SETUP ---
+        // !!! IMPORTANT: REPLACE THIS PLACEHOLDER URL with the direct link to your uploaded music file (MP3, OGG, or WAV).
+        const musicUrl = '/music.mp3';
+
+        let backgroundAudio = null; // Audio object will be created on click
+        
+        function initializeAudio() {
+            // Check if the URL is not the placeholder before trying to initialize
+            if (!musicUrl.includes('PLACEHOLDER')) {
+                backgroundAudio = new Audio(musicUrl);
+                backgroundAudio.loop = true;
+                backgroundAudio.volume = 0.6; // Keep the music gentle
+                console.log("Audio object initialized. Ready to play.");
+            } else {
+                console.warn("Music placeholder URL is still active. No audio will play until you replace it.");
+            }
+        }
+
+        function startAudioPlayback() {
+            if (backgroundAudio) {
+                // Attempt to play the audio. This must be triggered by a user action (the button click)
+                backgroundAudio.play().catch(error => {
+                    // This error usually happens if the URL is invalid or the media format isn't supported.
+                    console.error("Audio playback failed:", error);
+                });
+                console.log("Attempting to start hosted music playback.");
+            }
+        }
+
+        // --- Event Listener to start the app ---
+        startButton.addEventListener('click', async () => {
+            // 1. Initialize and start the music only after user interaction
+            initializeAudio(); 
+            startAudioPlayback();
+            
+            // 2. Hide the overlay and show the main content
+            overlay.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            // 3. Scroll to top gently
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Set initial state based on window load
+        window.onload = () => {
+             if (content.classList.contains('hidden')) {
+                 overlay.classList.remove('hidden');
+             }
+        };
+    </script>
+  </body>
+</html>
